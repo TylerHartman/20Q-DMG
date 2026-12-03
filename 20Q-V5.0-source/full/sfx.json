@@ -1,0 +1,48 @@
+{
+  "rate": 16384,
+  "bit_depth": 4,
+  "first_bank": 217,
+  "padded_bytes": 98304,
+  "effects": [
+    {
+      "name": "20q_move_sel_up_v02.vag",
+      "source_sha256": "5b867e9b0dd60eea8a530950d59e7473b34e6705cfb22a6eded1b7eae293e8f1",
+      "bank": 217,
+      "blocks": 458,
+      "samples": 14647,
+      "bytes": 7328,
+      "seconds": 0.89398193359375,
+      "peak_gain": 3.1212423415248534
+    },
+    {
+      "name": "20q_select_feedback_v01.vag",
+      "source_sha256": "5ffd61ef79a27e83794b18d8e6b53550e93ffb3b015fdfce2c09816f4a08d5b7",
+      "bank": 218,
+      "blocks": 814,
+      "samples": 26038,
+      "bytes": 13024,
+      "seconds": 1.5892333984375,
+      "peak_gain": 3.6807307221550283
+    },
+    {
+      "name": "20q_Win_v01.vag",
+      "source_sha256": "d22eb0750b360b307f7393b4a0a9c426baf3465f84831a06d89caa8fe03bbb5b",
+      "bank": 219,
+      "blocks": 1531,
+      "samples": 48965,
+      "bytes": 24496,
+      "seconds": 2.98858642578125,
+      "peak_gain": 0.9999208512967513
+    },
+    {
+      "name": "20q_Lose_v01.vag",
+      "source_sha256": "ebe8574194d3d96f160a76dfade4431d03de0cdc390ed32f3784a4036488291e",
+      "bank": 221,
+      "blocks": 1537,
+      "samples": 49173,
+      "bytes": 24592,
+      "seconds": 3.00128173828125,
+      "peak_gain": 1.1325083146519457
+    }
+  ]
+}

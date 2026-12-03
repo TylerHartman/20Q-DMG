@@ -1,0 +1,19 @@
+{
+  "source_sha256": "076ee565ffa187465138efa20d69b1d2e4474d8d41a23940c689a5ee32f5a6c5",
+  "sample_rate": 16384,
+  "bit_depth": 4,
+  "channels": 1,
+  "unpadded_samples": 4992078,
+  "padding_samples": 18,
+  "packed_bytes": 2496048,
+  "duration_seconds": 304.6922607421875,
+  "block_count": 156003,
+  "first_bank": 64,
+  "end_bank_exclusive_position": 216,
+  "end_address_exclusive": 22064,
+  "peak_gain": 1.0871346268364641,
+  "packing": "32-sample blocks rotated one nibble right for DMG CH3",
+  "normalized_peak": 1.0,
+  "lowpass_hz": 7400,
+  "master_volume_register": 119
+}
