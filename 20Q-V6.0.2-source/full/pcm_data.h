@@ -1,6 +1,0 @@
-#define PCM_FIRST_BANK 80u
-#define PCM_END_BANK 405u
-#define PCM_END_ADDR 0x4050u
-#define PCM_BLOCKS 312005UL
-#define PCM_BANK_END 0x7c00u
-#define PCM_GAIN_START 0x7c00u
