@@ -1,4 +1,0 @@
-#define PCM_FIRST_BANK 64u
-#define PCM_END_BANK 216u
-#define PCM_END_ADDR 0x5630u
-#define PCM_BLOCKS 156003UL
