@@ -88,11 +88,31 @@ Try the four-legs question with the cow and the chicken. If you answer **Yes**, 
 
 The category prompt has its own rule. Selecting Animal asks for a yes match in the Animal column and a no match in each of the other three. A matching weak flag adds three points and a conflicting weak flag costs one. Strong flags double those amounts. All four contribute, which lets two objects start with different scores even if both fit Animal.
 
+### Why did my object drop out and come back?
+
+Open a tracked object after a few answers and you can see two scores. **Score** is the running total of bonuses minus penalties. **Rank score** is the number the game uses to put the objects in order. If the previous leader had positive evidence, it gets a temporary bonus equal to the counted questions plus one, capped at ten. That bonus gets recalculated each turn. It never gets written into the object’s base score.
+
+In Random mode, the engine also adds zero to seven points according to the object’s ID, the position in the round, and a starting value picked for that round. A similar adjustment goes into question selection. That’s enough to swap two close contenders. An object whose evidence is below zero stays below zero after the random adjustment. Tied objects are ranked by their database IDs. The game can do this cheaply by counting how many objects have each integer score and filling the ranking in score order.
+
+The Brain’s **in play** count includes every unrejected object whose evidence is zero or better. An object below zero still receives points when you answer. A few good matches can bring it back. **Wrong** and **Close** are different: you’ve explicitly told the game that guess wasn’t your object, so it stays out unless you rewind past that guess.
+
+### Which objects get to pick the next question?
+
+Say the leading rank score is **90**. The engine takes one third of that score, rounded toward zero, and subtracts it from each candidate’s rank score to get its voting weight. The leader gets a weight of 60. On an ordinary turn the cutoff is 32 below the leader’s weight, with a floor of zero. In this example, a candidate at 59 gets a weight of 29 and qualifies. A candidate at 58 gets a weight of 28 and misses the cutoff by one. The engine takes at most the first 20 qualifiers. At exactly 18 counted questions it widens the window from 32 to 48, giving more trailing candidates a say just before the usual guess at 20.
+
+That explains a slightly odd thing you can see on screen. The Brain can show hundreds of objects in play, yet 20Q can guess early because only one qualifies to vote. The field of possibilities is still large, but your answers have put one object far enough out in front for the engine to take a shot.
+
 ### Reading the shortlist
 
 On the Brain’s question shortlist, **Yes** and **No** are weighted totals. A higher-ranked candidate can carry more weight, and a strong association contributes three times its candidate’s weight to that side. The deterministic split score is **twice the smaller total minus the larger total**. Suppose two possible questions both carry 100 points of candidate weight. A 55/45 split scores 35. A 90/10 split scores −70. The first question ranks higher because either answer helps separate the candidates. The ordinary answer-scoring table above doubles strong associations, while this question-selection calculation triples their weight. They’re two different jobs.
 
 The opening shortlist is precomputed for the category and round settings. Once you start answering ordinary questions, the Game Boy works out fresh splits from the current leaders. That’s the part I like watching in Look ahead. Changing one answer can change the leader, which changes the objects used to choose the next question, which can send the rest of the round somewhere else.
+
+If two unasked questions finish with the same split score, the one with the lower question ID comes first. If nobody qualifies to vote, or even the best question scores −1,000 or lower, the engine falls back to six distinct unasked questions. The fallback is seeded from the round state, so rewinding to the same point reproduces the same choices. You can recognize a fallback shortlist in the code because it clears the stored split totals.
+
+### How Look ahead can show you the actual next turn
+
+When I try **Probably** in Look ahead, the game runs the same scoring and question-selection code it would run if I pressed A during play. It temporarily records the answer, updates the objects, ranks them, and shows me the resulting leader and next question or guess. Then it reverses that answer’s points and restores the original question and timeline. Trying **No** starts from the same place. The round’s random starting value stays fixed through all of this, which is why I can compare two answers even in Random mode. Pressing **A** commits the choice I’m looking at.
 
 ## Inside the Brain
 
