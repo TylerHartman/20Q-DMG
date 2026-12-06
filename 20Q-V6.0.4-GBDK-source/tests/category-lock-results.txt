@@ -1,0 +1,14 @@
+PASS: packed source banks, 1,125,295 ordinary cells in both orientations, 12,332 category cells
+34 Q2 differences across 35 comparisons against the first random phase.
+PASS: previews, committed opening, later selection and undo/redo for all 30 category/pick pairs
+PASS: Unknown counter, empty candidate fallback, 40-prompt cap, uniqueness, seeded random/deterministic undo/redo.
+PASS: Wrong and Close exclusion, score preservation, undo/redo, subsequent guesses, new round reset, Right, and 492 unique guess events across simulated rounds.
+PASS: early thresholds, 3189 guesses (98 early), all rejected, no repetitions, undo/redo, maximum history 42 events.
+PASS: 100 consecutive marquee steps at 14 frames each, including multiple wraps.
+PASS: identical self-play status/stop rows on opening and later questions; 90 opening and 495 later display frames.
+PASS: self-play Thinking message for initial category and all 11 subsequent answers/guesses.
+PASS: 1504 screen-content checks, title mode/music row updates, brain/category two-character cursor, catalog/shortlist paging, search picker, rank/timeline/ahead/map screens, and padded/wrapped text.
+PASS: primary membership counts A=571 V=254 M=194 O=2064 Unknown=0; all 45 category/noise combinations; Q2 split parity; Unknown bypass; undo/redo; round reset.
+PASS: 3083 synthetic target rounds, 3055 exact first guesses, 3083 eventual wins, 3115 guesses, mean counted questions 15.31. No cross-category candidates or guesses.
+
+Unlocked comparison: all 3083 results byte-identical to V6.0.2 selfplay.csv. 3050 correct first guesses, 3083 eventual wins, mean counted questions 15.49.
