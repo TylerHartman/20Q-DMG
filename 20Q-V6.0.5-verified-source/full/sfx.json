@@ -1,0 +1,110 @@
+{
+  "rate": 32768,
+  "bit_depth": 4,
+  "compression_ratio": "8:1",
+  "threshold_dbfs": -18,
+  "knee_db": 6,
+  "attack_ms": 5,
+  "release_ms": 100,
+  "quantizer": "second-order error feedback (1.5, -0.6), +/-0.12 LSB TPDF dither, bounded error +/-0.75 LSB",
+  "blocks_per_bank": 960,
+  "model": "centered ideal DAC; no restart/gain transients",
+  "effects": [
+    {
+      "name": "20q_move_sel_up_v02.vag",
+      "source_sha256": "5b867e9b0dd60eea8a530950d59e7473b34e6705cfb22a6eded1b7eae293e8f1",
+      "samples": 29294,
+      "seconds": 0.89398193359375,
+      "blocks": 916,
+      "bank": 64,
+      "end_bank": 64,
+      "end_addr": 31040,
+      "banks": 1,
+      "gain_counts": [
+        0,
+        500,
+        79,
+        252,
+        69,
+        0,
+        0,
+        0,
+        16
+      ],
+      "makeup_gain": 1.5302486318739106,
+      "model_error_below_7400_dbfs": -46.04692201348336
+    },
+    {
+      "name": "20q_select_feedback_v01.vag",
+      "source_sha256": "5ffd61ef79a27e83794b18d8e6b53550e93ffb3b015fdfce2c09816f4a08d5b7",
+      "samples": 52075,
+      "seconds": 1.589202880859375,
+      "blocks": 1628,
+      "bank": 65,
+      "end_bank": 66,
+      "end_addr": 27072,
+      "banks": 2,
+      "gain_counts": [
+        0,
+        562,
+        309,
+        594,
+        147,
+        0,
+        0,
+        0,
+        16
+      ],
+      "makeup_gain": 1.4856248146534896,
+      "model_error_below_7400_dbfs": -45.325456943301646
+    },
+    {
+      "name": "20q_Win_v01.vag",
+      "source_sha256": "d22eb0750b360b307f7393b4a0a9c426baf3465f84831a06d89caa8fe03bbb5b",
+      "samples": 97930,
+      "seconds": 2.98858642578125,
+      "blocks": 3061,
+      "bank": 67,
+      "end_bank": 70,
+      "end_addr": 19280,
+      "banks": 4,
+      "gain_counts": [
+        0,
+        245,
+        176,
+        240,
+        97,
+        133,
+        298,
+        845,
+        1027
+      ],
+      "makeup_gain": 3.5265474006787945,
+      "model_error_below_7400_dbfs": -37.42037766467477
+    },
+    {
+      "name": "20q_Lose_v01.vag",
+      "source_sha256": "ebe8574194d3d96f160a76dfade4431d03de0cdc390ed32f3784a4036488291e",
+      "samples": 98346,
+      "seconds": 3.00128173828125,
+      "blocks": 3074,
+      "bank": 71,
+      "end_bank": 74,
+      "end_addr": 19488,
+      "banks": 4,
+      "gain_counts": [
+        0,
+        518,
+        164,
+        137,
+        80,
+        67,
+        427,
+        846,
+        835
+      ],
+      "makeup_gain": 4.038892223427043,
+      "model_error_below_7400_dbfs": -37.901638029609195
+    }
+  ]
+}
